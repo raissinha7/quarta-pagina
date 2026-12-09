@@ -1,14 +1,16 @@
 
 import { Component, inject, ViewChild, ElementRef } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
+import { Auth } from '../../services/auth';
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })
 export class Home {
+  private auth = inject(Auth);
+  nomeUsuario = this.auth.obterNomeUsuario();
   private router = inject(Router);
 
   @ViewChild('trilhoLivros')

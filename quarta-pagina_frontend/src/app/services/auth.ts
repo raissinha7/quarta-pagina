@@ -16,6 +16,17 @@ export class Auth {
   estaLogado(): boolean {
     return this.logado();
   }
+  obterNomeUsuario(): string {
+  const usuarioSalvo = localStorage.getItem('usuarioCadastro');
+
+  if (!usuarioSalvo) {
+    return '';
+  }
+
+  const usuario = JSON.parse(usuarioSalvo);
+
+  return usuario.nome || '';
+}
 
   estaLogadoComoBibliotecario(): boolean {
     return this.bibliotecarioLogado();
